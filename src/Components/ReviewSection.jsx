@@ -30,7 +30,6 @@ const ReviewSection = ({ mealId, mealRefetch, userData }) => {
     },
     enabled: !!mealId,
   });
-  console.log(meal)
 
   const handleReview = async () => {
         if (user.email === userData?.distributor_email) return toast.error("you can't post your meal")

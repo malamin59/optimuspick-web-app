@@ -9,12 +9,10 @@ import 'animate.css';
 const limit = 6;
 
 const ProductList = ({ title, queryKey, endpoint }) => {
-  // fetch function
+  // Fetch function
   const fetchProducts = async ({ pageParam = 1 }) => {
     const res = await axios.get(
-      `${
-        import.meta.env.VITE_API_URL
-      }/${endpoint}?page=${pageParam}&limit=${limit}`
+      `${import.meta.env.VITE_API_URL}/${endpoint}?page=${pageParam}&limit=${limit}`
     );
     return {
       data: res.data,
@@ -33,51 +31,67 @@ const ProductList = ({ title, queryKey, endpoint }) => {
   if (isLoading) return <LoadingSpinner />;
   if (isError) return <Error />;
 
-  const products = data.pages.flatMap((page) => page.data);
+  const products = data?.pages.flatMap((page) => page.data) || [];
 
   return (
-    <div className="px-4 mt-2 max-w-7xl mx-auto">
-      <h2 className="text-3xl font-bold animate__animated animate__backInDown  py-2 lg:mb-4 text-center text-gray-700">
+    <div className="px-4 py-8 max-w-7xl mx-auto">
+      {/* Animated Clean Header */}
+      <h2 className="text-3xl font-extrabold tracking-tight text-gray-800 text-center mb-8 animate__animated animate__backInDown">
         {title}
       </h2>
-      
 
       <InfiniteScroll
         dataLength={products.length}
         next={fetchNextPage}
         hasMore={!!hasNextPage}
         loader={
-          <p className="text-center mt-4 text-gray-500">Loading more...</p>
+          <div className="flex justify-center my-8">
+            <span className="loading loading-dots loading-md text-info"></span>
+          </div>
         }
         endMessage={
-          <p className="text-center mt-4 text-gray-500">No more items</p>
+          <div className="text-center my-10 border-t border-gray-100 pt-6">
+            <p className="text-sm font-medium text-gray-400 bg-gray-50 inline-block px-4 py-1.5 rounded-full">
+              You've viewed all available meals 🎉
+            </p>
+          </div>
         }
       >
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {/* Core Responsive Dynamic Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-1">
           {products.map((item) => (
-            <div className="card bg-base-100  shadow-xl ">
-              <figure className="px-8 pt-8">
-                <img
-                  src={item.image} 
-                  alt="Product-image"
-                  className="rounded-lg  h-54"
-                />
-              </figure>
-              <div className="card-body shadow-lg hover:shadow-xl">
-                <h2 className="card-title text-lg font-semibold text-gray-800">
+            <div
+              key={item._id}
+              className="group bg-base-100 border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col"
+            >
+              {/* Image Frame */}
+            <div className="aspect-video w-full bg-gray-50 flex items-center justify-center overflow-hidden relative">
+  <img
+    src={item.image}
+    alt={item.title || "Product item"}
+    className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-500 ease-out"
+  />
+</div>
+
+              {/* Card Body Area */}
+              <div className="flex flex-col flex-grow p-5">
+                <h3 className="text-base font-bold text-gray-900 line-clamp-1 group-hover:text-info transition-colors duration-200">
                   {item.title}
-                </h2>
-                <p className="text-gray-600 text-sm  line-clamp-2 flex-grow">
-                  {item.description}
+                </h3>
+                
+                <p className="text-gray-500 text-xs mt-2 line-clamp-2 flex-grow leading-relaxed">
+                  {item.description || "No description available for this choice."}
                 </p>
-               {/* Footer */}
-                <div className="card-actions justify-between items-center mt-2">
-                  <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded-md text-sm font-semibold">
+
+                {/* Card Action Sublayer */}
+                <div className="flex justify-between items-center mt-5 pt-3 border-t border-gray-50">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold tracking-wide">
                     {item?.price} TK
                   </span>
+                  
                   <Link
                     to={`/meal/${item._id}`}
-                    className="btn btn-sm btn-info normal-case hover:scale-105 transition-transform"
+                    className="btn btn-sm btn-outline btn-info normal-case rounded-lg px-4 hover:shadow-md transition-all duration-200"
                   >
                     Details
                   </Link>
