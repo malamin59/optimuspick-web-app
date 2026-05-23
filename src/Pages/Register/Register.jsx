@@ -32,12 +32,12 @@ const Register = () => {
       /* update profile */
       await updateUserProfile(data.name, imageURL);
 
-         const userData = {
-             name: result?.user.displayName,
-             email: result?.user?.email,
-             image: result?.user?.photoURL,
-           };
-           await saveUsersDb(userData)
+      const userData = {
+        name: result?.user.displayName,
+        email: result?.user?.email,
+        image: result?.user?.photoURL,
+      };
+      await saveUsersDb(userData);
 
       navigate(from);
       Swal.fire({
@@ -48,7 +48,6 @@ const Register = () => {
         showConfirmButton: false,
         timer: 1500,
       });
-
     } catch (error) {
       Swal.fire("Error!", error.message, "error");
     }

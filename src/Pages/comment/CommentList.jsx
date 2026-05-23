@@ -1,96 +1,76 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import axios from "axios";
+import { motion } from "framer-motion";
 import { Link } from "react-router";
+import CommentItem from "./CommentItem";
 
 const CommentList = () => {
   const [comments, setComments] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  // Fetch all comments with Axios
   useEffect(() => {
     const fetchComments = async () => {
       try {
+        setLoading(true);
         const res = await axios.get(`${import.meta.env.VITE_API_URL}/comments`);
         setComments(res.data);
       } catch (err) {
         console.error(err);
+      } finally {
+        setLoading(false);
       }
     };
+
     fetchComments();
   }, []);
 
-  const formatDate = (isoString) => {
-    return new Date(isoString).toLocaleString("en-US", {
-      month: "short",
-      day: "2-digit",
-      year: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: true,
-    });
-  };
+  if (loading) {
+    return (
+      <div className="flex justify-center py-20">
+        <span className="loading loading-spinner loading-lg text-info"></span>
+      </div>
+    );
+  }
 
-  if (comments.length === 0)
-    return <p className="text-center mt-10">No comments found!</p>;
+  if (comments.length === 0) {
+    return (
+      <p className="text-center mt-10 text-gray-500">No comments found!</p>
+    );
+  }
 
   return (
-    <div className="mb-20">
-      {/* Title + Write Comment Link */}
-      <div className="text-center flex mt-10 flex-col text-info">
-        <p className="text-3xl md:text-3xl lg:text-4xl italic font-bold">
-          Our users say
+    <div className="max-w-5xl mx-auto lg:mt-6 px-4">
+      {/* Title */}
+      <div className="text-center mb-10 ">
+        <h2 className="text-3xl md:text-5xl font-black text-info">
+          What Users Say
+        </h2>
+        <p className="text-gray-500 mt-2">
+          Real feedback from our happy customers
         </p>
       </div>
 
-      {/* Auto Scrolling List */}
-      <div className="relative h-[300px] my-10 w-full overflow-hidden p-4">
+      {/* Scrolling container */}
+      <div className="relative h-[350px] overflow-hidden rounded-2xl  bg-white/50 backdrop-blur-xl p-4">
         <motion.div
           className="flex flex-col gap-4"
-          animate={{ y: ["-50%", "0%"] }}
+          animate={{ y: ["0%", "-50%"] }}
           transition={{
-            duration: 50, // scroll speed (increase = slower, decrease = faster)
+            duration: 80,
             repeat: Infinity,
             ease: "linear",
           }}
         >
           {[...comments, ...comments].map((comment, index) => (
-            <div
-              key={`${comment._id}-${index}`}
-              className="flex items-start gap-3 bg-gray-100 p-3 rounded-md shadow-sm w-full"
-            >
-              {/* User Photo */}
-              {comment.photoURL && (
-                <img
-                  src={comment.photoURL}
-                  alt={comment.name}
-                  className="w-10 h-10 rounded-full object-cover border"
-                />
-              )}
-
-              <div>
-                {/* Name and Email */}
-                <h2 className="text-sm font-bold">{comment.name}</h2>
-                <p className="text-xs text-gray-500">{comment.email}</p>
-
-                {/* Title and Description */}
-                <p className="text-sm font-semibold mt-1">{comment.title}</p>
-                <p className="text-xs text-gray-700">{comment.description}</p>
-
-                {/* Timestamp */}
-                {comment.created_at && (
-                  <p className="text-xs text-gray-500 mt-1">
-                    📅 {formatDate(comment.created_at)}
-                  </p>
-                )}
-              </div>
-            </div>
+            <CommentItem key={`${comment._id}-${index}`} comment={comment} />
           ))}
         </motion.div>
       </div>
-      <div className="grid justify-end">
-        <Link className=" mr-4 text-xl text-end hover:underline" to="/comment">
-          write your comment
+
+      {/* CTA */}
+      <div className="flex justify-end mt-6">
+        <Link to="/comment" className="text-info font-semibold hover:underline">
+          Write your comment →
         </Link>
       </div>
     </div>

@@ -9,7 +9,7 @@ const MealTabs = () => {
   useEffect(() => {
     const fetchMeals = async () => {
       const res = await axios.get(
-        `${import.meta.env.VITE_API_URL}/meals-g?category=${activeTab}`
+        `${import.meta.env.VITE_API_URL}/meals-g?category=${activeTab}`,
       );
       setMeals(res.data);
     };
@@ -20,7 +20,7 @@ const MealTabs = () => {
   if (meals.length === 0) {
     return <EmptyPage />;
   }
-  
+
   return (
     <div className="max-w-6xl mx-auto mt-10 px-4">
       {/* Tab Menu */}

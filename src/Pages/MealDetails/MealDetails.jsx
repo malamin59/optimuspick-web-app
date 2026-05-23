@@ -62,7 +62,7 @@ const MealDetails = () => {
         title: meal.title,
         likes: meal.likes,
       });
-      Swal.fire("Requested!", "Your meal request is now pending approval.", "success");
+      Swal.fire("Requested!", "Your Cloth request is now pending approval.", "success");
     } catch (err) {
       toast.error("Failed to request meal.");
     }
@@ -81,7 +81,7 @@ const MealDetails = () => {
 
     try {
       await axios.post(`${import.meta.env.VITE_API_URL}/bookMarks`, payload);
-      toast.success("Meal bookmarked successfully!");
+      toast.success("Cloth bookmarked successfully!");
     } catch (err) {
       console.error(err);
       toast.error("Something went wrong. Please try again.");
@@ -89,7 +89,7 @@ const MealDetails = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className="max-w-6xl mx-auto px-4   mt-1 lg:mt-0">
       {/* Upper Grid Layout */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 bg-base-100 rounded-3xl p-6 shadow-sm border border-gray-100">
         

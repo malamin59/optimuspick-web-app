@@ -15,7 +15,7 @@ const Home = () => {
     return <LoadingSpinner />;
   }
   return (
-    <div className=" mx-1">
+    <div className="mx-1">
       <Banner />
       <Badges/>
       <MealTabs/>
