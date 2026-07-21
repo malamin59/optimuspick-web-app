@@ -84,8 +84,8 @@ const Meals = () => {
             <option value="All">All Categories</option>
             <option value="Shirt">Shirt</option>
             <option value="Pant">Pant</option>
-            <option value="Borkha ">T-shirt</option>
             <option value="T-shirt">T-shirt</option>
+            <option value="Borkha ">Borkha</option>
             <option value="Three-Piece">Three-Piece</option>
           </select>
 
@@ -117,7 +117,9 @@ const Meals = () => {
           next={() => fetchMeals()}
           hasMore={hasMore}
           loader={
-            <h4 className="text-center py-4 text-gray-500">more Cloths loading...</h4>
+            <h4 className="text-center py-4 text-gray-500">
+              more Cloths loading...
+            </h4>
           }
           endMessage={
             <p className="text-center text-sm text-gray-400 py-4">
@@ -169,8 +171,6 @@ const Meals = () => {
       )}
     </div>
   );
-
-  
 };
 
 export default Meals;

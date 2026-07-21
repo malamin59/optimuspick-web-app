@@ -225,7 +225,7 @@ const AddMeal = () => {
           >
             <option value="">Select option</option>
             <option value="publish">Publish</option>
-            <option value="UpComingMeal">UpComingMeal</option>
+            <option value="UpComingMeal">UpComingClot</option>
           </select>
           {errors.option && (
             <p className="text-red-500 text-sm">{errors.option.message}</p>

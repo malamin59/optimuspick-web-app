@@ -6,17 +6,19 @@ import router from "./Router/router.jsx";
 import AuthProvider from "./Providers/AuthProviders.jsx";
 import { Toaster } from "react-hot-toast";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ThemeProvider } from "./context/ThemeContext.jsx";
 
 const queryClient = new QueryClient();
 
 createRoot(document.getElementById("root")).render(
-  <StrictMode >
+  <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <RouterProvider router={router}></RouterProvider>
-        <Toaster position="top-right" reverseOrder={false} />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <RouterProvider router={router}></RouterProvider>
+          <Toaster position="top-right" reverseOrder={false} />
+        </AuthProvider>
+      </ThemeProvider>
     </QueryClientProvider>
-  </StrictMode>
+  </StrictMode>,
 );
-

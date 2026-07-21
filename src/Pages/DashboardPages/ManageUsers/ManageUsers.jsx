@@ -26,7 +26,6 @@ const ManageUsers = () => {
     },
     keepPreviousData: true,
   });
-  console.log(data);
 
   const users = data.users || [];
   const total = data.total || 0;

@@ -21,7 +21,6 @@ const ServeMeals = () => {
       return res.data;
     },
   });
-  console.log(data)
 
   const requestedMeals = data.data || [];
   const total = data.total || 0;
@@ -29,7 +28,7 @@ const ServeMeals = () => {
   const handleServe = async (id) => {
     try {
       await axiosSecure.patch(`/requested-meals/serve/${id}`);
-      toast.success("Meal served!");
+      toast.success("Cloth served!");
       refetch();
     } catch (error) {
       toast.error("Failed to serve meal.");

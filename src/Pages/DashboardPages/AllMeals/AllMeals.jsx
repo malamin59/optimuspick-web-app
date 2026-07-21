@@ -22,12 +22,11 @@ const AllMeals = () => {
       return res.data;
     },
   });
-  console.log(data)
-
+ 
   const handleDelete = async (id) => {
     const result = await Swal.fire({
       title: "Are you sure?",
-      text: "This meal will be deleted!",
+      text: "This Cloth will be deleted!",
       icon: "warning",
       showCancelButton: true,
       confirmButtonText: "Yes, delete it!",
@@ -36,7 +35,7 @@ const AllMeals = () => {
     if (result.isConfirmed) {
       const res = await axiosSecure.delete(`/meals/${id}`);
       if (res.data.deletedCount > 0) {
-        Swal.fire("Deleted!", "Meal has been deleted.", "success");
+        Swal.fire("Deleted!", "Cloth has been deleted.", "success");
         refetch();
       }
     }

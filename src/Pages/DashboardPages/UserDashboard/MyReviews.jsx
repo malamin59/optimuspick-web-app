@@ -21,7 +21,6 @@ const MyReviews = () => {
   });
 
 
-  // console.log(reviews)
   const handleDelete = async (reviewId, mealId) => {
     try {
       const res = await axiosSecure.delete(`/userReview/${reviewId}`, {

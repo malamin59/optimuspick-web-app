@@ -6,7 +6,7 @@ import LoadingSpinner from "../Shard/LoadingSpinner/LoadingSpinner";
 
 const UpdateReview = () => {
   const { id } = useParams();
-  console.log(id)
+
   const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
 

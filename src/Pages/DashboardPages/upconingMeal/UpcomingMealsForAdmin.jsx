@@ -22,8 +22,7 @@ const UpcomingMealsForAdmin = () => {
 
   const meals = data.meals || [];
   const total = data.total || 0;
-  console.log(data);
-  console.log(data);
+
 
   const headers = [
     { label: "Title", key: "title" },

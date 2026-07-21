@@ -22,7 +22,7 @@ const UpdateMeal = () => {
   useEffect(() => {
     axios.get(`${import.meta.env.VITE_API_URL}/meals/${id}`).then((res) => {
       const meal = res.data;
-      console.log("Fetched meal data:", meal);
+  
       reset({
         title: meal.title,
         category: meal.category,

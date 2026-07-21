@@ -52,7 +52,7 @@ const ProductList = ({ title, queryKey, endpoint }) => {
         endMessage={
           <div className="text-center my-10 border-t border-gray-100 pt-6">
             <p className="text-sm font-medium text-gray-400 bg-gray-50 inline-block px-4 py-1.5 rounded-full">
-              You've viewed all available meals 🎉
+              You've viewed all available Cloth 🎉
             </p>
           </div>
         }

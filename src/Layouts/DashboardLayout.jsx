@@ -51,7 +51,6 @@ const DashboardLayout = () => {
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [role, isRoleLoading] = useRole();
-  console.log("your role is", role);
   if (isRoleLoading) return <LoadingSpinner />;
 
   const links = (

@@ -15,7 +15,6 @@ const RequestedMeal = () => {
     },
     enabled: !!user?.email,
   });
-  console.log(requestedMeals)
     const handleCancel = async (id) => {
     await axiosSecure.delete(`/meal-request/${id}`);
     refetch();

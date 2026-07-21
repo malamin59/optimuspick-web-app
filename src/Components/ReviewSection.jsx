@@ -19,9 +19,7 @@ const ReviewSection = ({ mealId, mealRefetch, userData }) => {
   });
   
 
-  console.log(userData?.distributor_email)
-  console.log(user.email)
-
+ 
   const { data: meal = {} } = useQuery({
     queryKey: ["meal", mealId],
     queryFn: async () => {

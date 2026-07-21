@@ -1,25 +1,3 @@
-// import React from "react";
-// import useAuth from "../../../Hooks/useAuth";
-// import useAxiosSecure from "../../../Hooks/useAxiosSecure";
-// import { useQuery } from "@tanstack/react-query";
-
-// const PaymentHistory = () => {
-//   const { user } = useAuth();
-//   const axiosSecure = useAxiosSecure();
-//   const { data: payment } = useQuery({
-//     queryKey: ["user"],
-//     enabled: !!user?.email,
-//     queryFn: async () => {
-//       const res = await axiosSecure.get(`/payment/${user?.email}`);
-//       return res.data;
-//     },
-//   });
-//   console.log(payment)
-//   return <div>My Payment history </div>;
-// };
-
-// export default PaymentHistory;
-
 
 import PaymentTable from "../../../Components/Table/PaymentTable";
 import useAuth from "../../../Hooks/useAuth";
